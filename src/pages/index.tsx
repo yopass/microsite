@@ -77,7 +77,7 @@ export default function Home(): React.ReactElement {
           author: { '@type': 'Person', name: 'Johan Haals', url: 'https://github.com/jhaals' },
           offers: [
             { '@type': 'Offer', name: 'Open Source', price: '0', priceCurrency: 'USD', description: 'Free forever. Self-hosted, end-to-end encryption, one-time secret links.' },
-            { '@type': 'Offer', name: 'Business License', price: '349', priceCurrency: 'EUR', description: 'Secret requests, read receipts, webhooks, custom branding, higher upload limits. Billed annually.' },
+            { '@type': 'Offer', name: 'Business License', price: '349', priceCurrency: 'EUR', description: 'Secret requests, restricted recipients, read receipts, webhooks, custom branding, higher upload limits. Billed annually.' },
           ],
           featureList: ['End-to-end encryption', 'Self-destructing links', 'One-time downloads', 'No account required', 'Open source', 'Docker and Kubernetes support'],
           isAccessibleForFree: true,

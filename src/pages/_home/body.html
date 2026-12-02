@@ -61,6 +61,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .card > h3 > a { display: inline-block; padding-block: 11px; margin-block: -11px; }   /* a 44px tap target */
 .tools { display: flex; gap: var(--s-4); }
 .menu-card .panel { --p-h: 160px; }
+.menu-card { align-self: start; }   /* the link column beside it is the taller one */
 
 /* the hero's diagram of a Yopass link: the secret, what the server keeps, the link and its two parts */
 .lk { margin: 0; align-self: start; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-3, 8px); padding: clamp(20px, 3vw, 36px); display: grid; gap: 0; }
@@ -103,7 +104,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
 }
-/* Yopass' own look (share.yopass.se, the DaisyUI emerald theme): grey ground, white card, green actions */
+/* Yopass' own look (share.yopass.se, the DaisyUI emerald theme): a green wash and faint dots on the grey ground, white card, green actions */
 .app.ui, #license .ui { --u-muted: color-mix(in oklab, var(--u-ink) 70%, var(--u-bg)); }   /* mock labels at 4.5:1 and more, under a fade too */
 .yp { font: 400 13px/20px var(--font-text); color: var(--u-ink); }
 .yp__bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border-bottom: 1px solid var(--u-line); }
@@ -112,7 +113,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .app .yo { flex: 1; }
 .app .yp__bar { flex: none; }
 .yo { --yo-g: #66cc8a; --yo-gi: #223d30; --yo-b2: #e8e8e8; --yo-b3: #d1d1d1; --yo-ink: #333c4d; --yo-mut: #5f6573;
-  background: var(--yo-b2); padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
+  background: radial-gradient(rgb(51 60 77 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(102 204 138 / .26), transparent 85%), var(--yo-b2); padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
 .yo--bare { background: none; padding: 0; }
 .yo__card { background: #fff; border: 1px solid var(--yo-b3); border-radius: 16px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .yo__h { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
@@ -120,14 +121,43 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .yo__h--sm { font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: 0; }
 .yo__lab { font-size: 13px; color: var(--yo-mut); margin-bottom: -8px; }
 .yo__in { border: 1px solid var(--yo-b3); border-radius: 8px; padding: 10px 14px; overflow-wrap: anywhere; background: #fff; }
-.yo__in--ta { min-height: 92px; }
+.yo__in--ta { min-height: 92px; font: 400 13px/1.6 var(--font-mono); }
+.app .yo__card { box-shadow: 0 25px 50px -12px rgb(0 0 0 / .25); }
+.app > .app__pane--list .yo { zoom: .85; }   /* the sender's form is the taller page: scaled so its options clear the fade */
+.app__pane--list .yo__in--ta { min-height: 0; }
 .yo__leg { font-weight: 600; font-size: 15px; margin-top: 4px; }
 .yo__seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -6px; }
 .yo__seg span { min-height: 40px; display: grid; place-items: center; border-radius: 8px; background: var(--yo-b2); font-weight: 600; font-size: 13px; text-align: center; }
 .yo__seg .on { background: var(--yo-g); color: var(--yo-gi); }
-.yo__chk { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 13px; padding-left: 6px; }
-.yo__chk i { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--yo-g); display: grid; place-items: center; }
-.yo__chk i svg { width: 14px; height: 14px; fill: none; stroke: var(--yo-gi); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.yo__tiles { display: grid; gap: 8px; }
+.yo__tile { position: relative; display: flex; align-items: center; gap: 12px; border: 1px solid var(--yo-g); border-radius: 16px; padding: 12px 44px 12px 12px; background: rgb(102 204 138 / .05); }
+.yo__tile > svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: var(--yo-b2); fill: none; stroke: #23784a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.yo__tile b { display: block; font-weight: 500; }
+.yo__tile small { display: block; font-size: 12px; color: var(--yo-mut); }
+.yo__tile::after { content: ""; position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--yo-g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23223d30' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.4 2.6 2.6L12 5.6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.yo svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.yo__note { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; }
+.yo__panel .yo__lab { margin: 6px 0 0; }
+.yo__in--leg { margin-top: -6px; }   /* under a .yo__leg, as .yo__seg sits */
+.yo__hint { font-size: 12px; color: var(--yo-mut); margin-top: -8px; }
+.yo__link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; background: #f4f4f4; border: 1px solid var(--yo-b3); border-radius: 8px; }
+.yo__link code { flex: 1 0 100%; min-width: 0; padding: 0 4px; font: 400 12px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+.yo__link .yo__btn { min-height: 40px; flex: 1; font-size: 13px; }
+.yo__sq { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--yo-b3); border-radius: 8px; background: #fff; }
+.yo__steps { display: grid; gap: 6px; margin-top: -6px; font-weight: 600; font-size: 13px; }
+.yo__steps span { display: flex; align-items: center; gap: 8px; }
+.yo__steps i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--yo-b3); font-style: normal; font-weight: 700; font-size: 11px; }
+.yo__steps span:first-child i { background: var(--yo-g); color: var(--yo-gi); }
+/* the page a restricted secret opens on: sign-in, or a code by email */
+.yo__gate { justify-items: center; text-align: center; }
+.yo__gate > * { width: min(100%, 384px); }
+#recipients .app__pane--open .yo, #requests .mo-pc__step:first-child .mo-pc__visual .yo, #requests .mo-pc__visuals > :first-child .yo { zoom: .85; }   /* both pages whole above the fade on a laptop screen */
+.yo__gate > svg { width: 40px; height: 40px; fill: none; stroke: #2fa063; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.yo__gate .yo__h { justify-content: center; }
+.yo__gate .yo__lab, .yo__gate .yo__in { text-align: start; }
+.yo__gate > .yo__btn--in { width: auto; padding: 0 40px; }
+.yo__or { display: flex; align-items: center; gap: 12px; color: var(--yo-mut); font-size: 13px; }
+.yo__or::before, .yo__or::after { content: ""; flex: 1; height: 1px; background: var(--yo-b3); }
 .yo__btn { min-height: 44px; border-radius: 8px; background: var(--yo-g); color: var(--yo-gi); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; }
 .yo__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .yo__btn--sm { min-height: 32px; font-size: 13px; flex: none; }
@@ -142,13 +172,11 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .yo__panel b { font-weight: 600; font-size: 15px; }
 .yo__panel small { font-size: 12px; color: var(--yo-mut); }
 .yo__panel .yo__mono { font: 400 12px/1.5 var(--font-mono); color: var(--yo-mut); overflow-wrap: anywhere; }
-.yo__pair { display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; }
-.yo__val { flex: 1; min-width: 0; background: #fff; border: 1px solid var(--yo-b3); border-radius: 6px; padding: 8px 12px; font: 400 12px/1.5 var(--font-mono); overflow-wrap: anywhere; }
 .yo__badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; margin-left: 8px; vertical-align: 2px; }
 .yo__badge--ok { background: var(--yo-g); color: var(--yo-gi); }
 .yo__badge--info { background: #b9e6fb; color: #0b3b52; }
 .yo--list { display: grid; gap: 12px; width: 380px; }
-.yo__panel > span:first-child { white-space: nowrap; }
+.yo--list .yo__panel > span:first-child { white-space: nowrap; }
 @media (max-width: 639px) { .yo { padding: 16px; } .yo__card { padding: 20px; } .yo__more { display: none; } .yo--list .yo__panel + .yo__panel { display: none; } .app > .app__pane--open::after { display: none; } }
 
 /* #license: one panel height for the card group; the audit log's lines */
@@ -165,6 +193,8 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 /* a diagram held still (the webhook card; every diagram on a phone) is drawn at rest, not faded in */
 #license .dg .dg-node { transition: none; }
 @media (max-width: 639px) { #license .panel { --p-h: 180px; } .ui-log__ln:nth-child(n+3) { display: none; } .dg .dg-node { transition: none; } }
+/* the kit fixes a section at one screen; the answers need more on a short one */
+@media (min-width: 1280px) { #questions { height: auto; min-height: 100svh; } }
 /* a phone: each section lands on whole screens (layout-v4.md): the steps take two, and three blocks drop a line */
 @media (max-width: 639px) { #requests { min-height: 200lvh; } .only-wide { display: none; } }
 </style>
@@ -187,6 +217,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
             <div class="menu-col span-3">
               <p class="t-label">Business license</p>
               <a href="#requests">Secret requests<span>Receive a secret safely</span></a>
+              <a href="#recipients">Restricted recipients<span>Only the named person opens it</span></a>
               <a href="/docs/read-receipts">Read receipts<span>See when it was opened</span></a>
               <a href="/docs/audit-logging">Audit logging<span>Every event as NDJSON</span></a>
               <a href="/docs/openid-connect">OpenID Connect<span>Sign-in before sharing</span></a>
@@ -239,7 +270,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         </div>
         <div class="lk__part">
           <span class="lk__k"><i>3</i>The link you send</span>
-          <code class="lk__v lk__url">https://share.yopass.se/#/s/<span class="lk__id">8f1c0d6a-41be-4c3e-9a7d-2b5e10f4c681</span>/<span class="lk__key">kR7wPz3LmQx9Tb2VnH4sYd</span></code>
+          <code class="lk__v lk__url">https://share.yopass.se/#/s/<span class="lk__id">8GjMyrJDkLwmnvKg9N1bzS</span>/<span class="lk__key">kR7wPz3LmQx9Tb2VnH4sYd</span></code>
           <ul class="lk__legend">
             <li><span class="lk__sw lk__sw--id"></span>The record ID, fetched once and then deleted</li>
             <li><span class="lk__sw lk__sw--key"></span>The key, after the #, which never reaches the server</li>
@@ -277,7 +308,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
           <a class="link" href="https://share.yopass.se">Try the demo</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Yopass in two browser windows: the sender's form with a finished one-time link, and the recipient's page showing the decrypted secret" data-ui-pause-host>
+      <div class="ui app fill" role="img" aria-label="Yopass in two browser windows: the sender's form with its options as tiles, and the recipient's page showing the decrypted secret" data-ui-pause-host>
         <div class="app__pane app__pane--list">
           <div class="ui-panel yp">
             <div class="yp__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="yp__url">share.yopass.se</span></div>
@@ -288,9 +319,11 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
                 <div class="yo__in yo__in--ta">DATABASE_URL=postgres://app:9fK2xQ7v@db.internal:5432/prod</div>
                 <div class="yo__leg">Deleted automatically after</div>
                 <div class="yo__seg"><span class="on">One Hour</span><span>One Day</span><span>One Week</span></div>
-                <div class="yo__chk"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.6"/></svg></i>One-time download</div>
-                <div class="yo__chk"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.6"/></svg></i>Generate decryption key</div>
-                <div class="yo__chk"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.6"/></svg></i>Read receipt (track when the secret is opened)</div>
+                <div class="yo__tiles">
+                  <div class="yo__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 2.5 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.8.8-3 1.8-4 .2 1.2.9 2 1.7 2.3C11 8 11.2 5 12 3Z"/></svg><span><b>One-time download</b><small>Deleted as soon as it is opened</small></span></div>
+                  <div class="yo__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 2.5 2.5"/></svg><span><b>Generate decryption key</b><small>A strong key is created automatically</small></span></div>
+                  <div class="yo__tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span><b>Read receipt (track when the secret is opened)</b><small>The receipt is saved in this browser only</small></span></div>
+                </div>
                 <div class="yo__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Encrypt Message</div>
               </div>
             </div>
@@ -298,13 +331,13 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         </div>
         <div class="app__pane app__pane--open">
           <div class="ui-panel yp">
-            <div class="yp__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="yp__url">share.yopass.se/#/s/8f1c0d6a-41be-4c3e-9a7d-2b5e10f4c681/kR7wPz3LmQx9Tb2VnH4sYd</span></div>
+            <div class="yp__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="yp__url">share.yopass.se/#/s/8GjMyrJDkLwmnvKg9N1bzS/kR7wPz3LmQx9Tb2VnH4sYd</span></div>
             <div class="yo">
               <div class="yo__card">
                 <div class="yo__h"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="13" height="10" rx="2"/><path d="M13 11V7a4 4 0 0 1 8 0v2"/></svg>Decrypted Message</div>
                 <div class="yo__sub">This secret will not be accessible again. Make sure to save it now!</div>
                 <div class="yo__box">DATABASE_URL=postgres://app:9fK2xQ7v@db.internal:5432/prod</div>
-                <div class="yo__row"><span class="yo__btn">Copy to Clipboard</span><span class="yo__btn yo__btn--out">Show QR Code</span></div>
+                <div class="yo__row"><span class="yo__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>Copy to Clipboard</span><span class="yo__btn yo__btn--out"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg>Show QR Code</span></div>
               </div>
             </div>
           </div>
@@ -337,27 +370,33 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>Create a secret request</h3>
-            <p>Your browser makes a key pair. The public key goes to the server and the private key never leaves your browser.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="The Request a secret form in Yopass, with the label Vendor SFTP login and a lifetime of one day">
+            <p>Your browser makes a key pair. The public key goes to the server and the private key never leaves your browser. The label and note you add are encrypted too.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="The Request a secret form in Yopass: a notice that the label and note are encrypted in the browser, the label Vendor SFTP login, a note and a lifetime of one day">
               <div class="yo yo--bare"><div class="yo__card">
                 <div class="yo__h">Request a secret</div>
-                <div class="yo__lab">Label (optional)</div>
-                <div class="yo__in">Vendor SFTP login</div>
+                <div class="yo__panel">
+                  <span class="yo__note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>The label and note are encrypted in your browser. Only people with the request link can read them.</span></span>
+                  <span class="yo__lab">Label (optional)</span>
+                  <span class="yo__in">Vendor SFTP login</span>
+                  <span class="yo__lab">Note (optional)</span>
+                  <span class="yo__in">Read-only account for the nightly export.</span>
+                </div>
                 <div class="yo__leg">Deleted automatically after</div>
                 <div class="yo__seg"><span>One Hour</span><span class="on">One Day</span><span>One Week</span></div>
-                <div class="yo__btn">Create request link</div>
+                <div class="yo__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="m3 9.5 9 5.5 9-5.5"/></svg>Create request link</div>
               </div></div>
             </figure>
           </li>
           <li class="mo-pc__step">
             <h3>Send the link for the secret</h3>
             <p>Chat, email or a support ticket will do. The responder needs no account and installs nothing.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Request created: the request link ready to copy">
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Request created: the request link ready to copy, and the three steps that follow">
               <div class="yo yo--bare"><div class="yo__card">
                 <div class="yo__h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16 10"/></svg>Request created</div>
-                <div class="yo__panel"><b>Request link</b><small>Anyone with this link can submit one secret to you.</small>
-                  <div class="yo__pair"><span class="yo__btn yo__btn--sm">Copy</span><span class="yo__val">https://share.yopass.se/#/r/58eCywOXkMD5/3f9a71c0</span></div>
-                </div>
+                <div class="yo__sub">Share this link with the person who should provide the secret.</div>
+                <div class="yo__link"><code>https://share.yopass.se/#/r/5nc4gi7lm28qF1c2O8aZfa/3f9a71c0d2b84e65/Vt5xKq8LmR2wZp9NyB3sHd</code><span class="yo__sq"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg></span><span class="yo__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>Copy link</span></div>
+                <div class="yo__leg">What happens next</div>
+                <div class="yo__steps"><span><i>1</i>Send the link</span><span><i>2</i>They submit the secret</span><span><i>3</i>Collect it in this browser</span></div>
               </div></div>
             </figure>
           </li>
@@ -367,7 +406,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
             <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Secret received: the decrypted login, already deleted from the server">
               <div class="yo yo--bare"><div class="yo__card">
                 <div class="yo__h yo__h--sm">Secret received</div>
-                <div class="yo__sub">The secret has been deleted from the server. This is the only time it will be shown.</div>
+                <div class="yo__sub">The secret has been deleted from the server. This is the only time it will be shown — copy it somewhere safe now.</div>
                 <div class="yo__box yo__box--sans">sftp://deploy:Tq8mVx2Lr9@files.vendor.net:22</div>
                 <div class="yo__row yo__row--end"><span class="yo__btn yo__btn--sm">Copy</span><span class="yo__btn yo__btn--sm yo__btn--ghost">Close</span></div>
               </div></div>
@@ -376,6 +415,54 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         </ol>
       </div>
       <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- RESTRICTED RECIPIENTS: the app frame again, the sender naming the recipient beside the page that recipient lands on -->
+  <section class="section" id="recipients" aria-labelledby="recipients-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="recipients-h">Only the person you name can open it</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">With OpenID Connect set up, name one email address when you create a secret. Colleagues sign in through your identity provider, and a recipient outside it can get a six-digit code by email. A leaked link is useless to anyone else. Part of the business license.</p>
+          <a class="link" href="/docs/restricted-recipients">Read about restricted recipients</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Yopass in two browser windows: the sender restricts a secret to anna@example.org, and the recipient's page asks for a sign-in or offers a one-time code by email" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui-panel yp">
+            <div class="yp__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="yp__url">share.yopass.se</span></div>
+            <div class="yo">
+              <div class="yo__card">
+                <div class="yo__h">Encrypt message</div>
+                <div class="yo__lab">Your Secret</div>
+                <div class="yo__in yo__in--ta">sftp://deploy:Tq8mVx2Lr9@files.vendor.net:22</div>
+                <div class="yo__leg">Restrict to recipient (optional)</div>
+                <div class="yo__in yo__in--leg">anna@example.org</div>
+                <div class="yo__hint">Only you and this person can open the secret, by signing in or with a code sent to this address.</div>
+                <div class="yo__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Encrypt Message</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="ui-panel yp">
+            <div class="yp__bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="yp__url">share.yopass.se/#/s/Hn4tVq9LmZx2Kb7RwY3sPdr/kR7wPz3LmQx9Tb2VnH4sYd</span></div>
+            <div class="yo">
+              <div class="yo__card yo__gate">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <div class="yo__h">Restricted secret</div>
+                <div class="yo__sub">This secret is restricted to a specific recipient. Sign in to open it.</div>
+                <span class="yo__btn yo__btn--in">Sign In to View Secret</span>
+                <div class="yo__or">or</div>
+                <div class="yo__lab">Can't sign in here? Get a one-time code by email.</div>
+                <div class="yo__in">anna@example.org</div>
+                <span class="yo__btn yo__btn--out">Email me a code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -390,12 +477,12 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         <div class="grid">
           <article class="card card--row card--open span-6">
             <h3><a href="/docs/read-receipts">See when a secret was opened</a></h3>
-            <p>A read receipt turns from Not opened to Opened, with the exact time. The recipient sees nothing extra.</p>
+            <p>A read receipt turns from Not opened to Opened, with the exact time. For a restricted secret it also names who opened it.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:48px;--ay-sm:24px">
-                <div class="yo yo--bare yo--list" role="img" aria-label="Read receipts in Yopass: one secret opened at 14:32, one not opened yet">
-                  <div class="yo__panel"><span><b>Secret created 11/11/2026, 14:02</b><span class="yo__badge yo__badge--ok">Opened</span></span><span class="yo__mono">8f1c0d6a-41be-4c3e-9a7d-2b5e10f4c681</span><small>Opened 11/11/2026, 14:32</small></div>
-                  <div class="yo__panel"><span><b>Secret created 11/11/2026, 09:15</b><span class="yo__badge yo__badge--info">Not opened</span></span><span class="yo__mono">3c9e27b4-d815-4f60-8a2c-71e5b9d0f3a6</span><small>Receipt available until 12/11/2026, 09:15</small></div>
+                <div class="yo yo--bare yo--list" role="img" aria-label="Read receipts in Yopass: one secret opened at 14:32 by anna@example.org, one not opened yet">
+                  <div class="yo__panel"><span><b>Secret created 2026-11-11 14:02</b><span class="yo__badge yo__badge--ok">Opened</span></span><span class="yo__mono">Hn4tVq9LmZx2Kb7RwY3sPdr</span><small>Opened 2026-11-11 14:32 Viewer: anna@example.org</small></div>
+                  <div class="yo__panel"><span><b>Secret created 2026-11-11 09:15</b><span class="yo__badge yo__badge--info">Not opened</span></span><span class="yo__mono">Qw3nT7vYb2LxK9sRd4HpZm</span><small>Receipt available until 2026-11-12 09:15</small></div>
                 </div>
               </div></div>
             </div>
@@ -424,11 +511,11 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
           <p>Creation, access and deletion are written one JSON object per line, never with the secret itself.</p>
           <div class="panel">
             <div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:40px">
-              <div class="ui ui-panel ui-log" role="img" aria-label="Audit log lines: a sign-in, then secrets and files being created, opened and deleted">
+              <div class="ui ui-panel ui-log" role="img" aria-label="Audit log lines: a sign-in, a restricted secret created and opened with an emailed code, then files and secrets being created, opened and deleted">
                 <div class="ui-log__ln"><span>2026-04-09T12:00:00Z</span><span>{"event":"<b>auth.callback_success</b>","outcome":"success","client_ip":"203.0.113.42"}</span></div>
-                <div class="ui-log__ln"><span>2026-04-09T12:00:01Z</span><span>{"event":"<b>secret.created</b>","outcome":"success","secret_id":"3a128f193823","one_time":true,"expiration_seconds":3600}</span></div>
-                <div class="ui-log__ln"><span>2026-04-09T12:01:00Z</span><span>{"event":"<b>secret.accessed</b>","outcome":"denied","secret_id":"3a128f193823","error":"authentication required"}</span></div>
-                <div class="ui-log__ln"><span>2026-04-09T12:03:27Z</span><span>{"event":"<b>secret.accessed</b>","outcome":"success","secret_id":"3a128f193823","client_ip":"203.0.113.42"}</span></div>
+                <div class="ui-log__ln"><span>2026-04-09T12:00:01Z</span><span>{"event":"<b>secret.created</b>","outcome":"success","secret_id":"3a128f193823","one_time":true,"restricted":true,"expiration_seconds":3600}</span></div>
+                <div class="ui-log__ln"><span>2026-04-09T12:01:00Z</span><span>{"event":"<b>secret.code_verified</b>","outcome":"success","secret_id":"3a128f193823","user_email":"anna@example.org"}</span></div>
+                <div class="ui-log__ln"><span>2026-04-09T12:03:27Z</span><span>{"event":"<b>secret.accessed</b>","outcome":"success","secret_id":"3a128f193823","restricted":true,"user_email":"anna@example.org","access_method":"email_code"}</span></div>
                 <div class="ui-log__ln"><span>2026-04-09T12:03:31Z</span><span>{"event":"<b>secret.receipt_checked</b>","outcome":"success","secret_id":"3a128f193823"}</span></div>
                 <div class="ui-log__ln"><span>2026-04-09T12:10:12Z</span><span>{"event":"<b>file.uploaded</b>","outcome":"success","secret_id":"9c41d7e02b6a","one_time":true}</span></div>
                 <div class="ui-log__ln"><span>2026-04-09T12:14:40Z</span><span>{"event":"<b>file.downloaded</b>","outcome":"success","secret_id":"9c41d7e02b6a"}</span></div>
@@ -454,10 +541,10 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
       <div class="grid">
         <div class="span-5 stack-5">
           <h2 id="hosting-h">Yopass runs on your own servers</h2>
-          <p class="t-lead">Yopass is one Go server with Redis or Memcached behind it. Docker Compose starts both in under five minutes, and Kubernetes works as well. Secrets stay on infrastructure you control.</p>
+          <p class="t-lead">Yopass is one small server, written in Rust, with Valkey, Redis or Memcached behind it. Docker Compose starts both in under five minutes, and Kubernetes works as well. Secrets stay on infrastructure you control.</p>
           <ul class="stack-2 only-wide">
             <li>Apache-2.0 license</li>
-            <li>3,237 stars on GitHub</li>
+            <li>3,259 stars on GitHub</li>
             <li>Public since January 2014</li>
           </ul>
           <a class="link" href="/docs/quickstart">Read the quick start</a>
@@ -476,12 +563,14 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 <span class="ui-code__ln" data-n="4">    <span class="f">ports</span>:</span>
 <span class="ui-code__ln" data-n="5" data-note="The web app and the API share port 1337.">      - <span class="n">"1337:1337"</span></span>
 <span class="ui-code__ln" data-n="6">    <span class="f">environment</span>:</span>
-<span class="ui-code__ln" data-n="7" data-note="Memcached holds the ciphertext until it expires.">      <span class="f">MEMCACHED</span>: memcached:11211</span>
-<span class="ui-code__ln" data-n="8" data-note="Every secret is deleted after one view.">      <span class="f">FORCE_ONETIME_SECRETS</span>: <span class="n">"true"</span></span>
-<span class="ui-code__ln" data-n="9">    <span class="f">depends_on</span>:</span>
-<span class="ui-code__ln" data-n="10">      - memcached</span>
-<span class="ui-code__ln" data-n="11">  <span class="k">memcached</span>:</span>
-<span class="ui-code__ln" data-n="12">    <span class="f">image</span>: memcached</span></code></pre>
+<span class="ui-code__ln" data-n="7">      <span class="f">DATABASE</span>: redis</span>
+<span class="ui-code__ln" data-n="8" data-note="Valkey holds the ciphertext until it expires.">      <span class="f">REDIS</span>: redis://valkey:6379/0</span>
+<span class="ui-code__ln" data-n="9" data-note="Every secret is deleted after one view.">      <span class="f">FORCE_ONETIME_SECRETS</span>: <span class="n">"true"</span></span>
+<span class="ui-code__ln" data-n="10">    <span class="f">depends_on</span>:</span>
+<span class="ui-code__ln" data-n="11">      - valkey</span>
+<span class="ui-code__ln" data-n="12">  <span class="k">valkey</span>:</span>
+<span class="ui-code__ln" data-n="13">    <span class="f">image</span>: valkey/valkey:8-alpine</span>
+<span class="ui-code__ln" data-n="14" data-note="Secrets stay in memory and never reach the disk.">    <span class="f">command</span>: valkey-server --save <span class="n">""</span> --appendonly no</span></code></pre>
               <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>One image holds the server and the web app.</span></div>
             </div>
           </div></div>
@@ -496,7 +585,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
       <div class="grid">
         <div class="span-4 stack-5">
           <h2 id="pricing-h">Pricing</h2>
-          <p class="t-lead">Both plans run on your own infrastructure: Docker or Kubernetes, with Redis or Memcached for storage.</p>
+          <p class="t-lead">Both plans run on your own infrastructure: Docker or Kubernetes, with Valkey, Redis or Memcached for storage.</p>
           <div class="tools">
             <span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="/assets/icons/docker.svg" alt="Docker" width="40" height="29"></span>
             <span class="ic-tile ic-tile--56"><img class="ic ic-40" src="/assets/icons/kubernetes.svg" alt="Kubernetes" width="40" height="39"></span>
@@ -524,6 +613,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
           <button class="btn btn--primary" type="button" data-checkout>Buy a license</button>
           <ul class="checks">
             <li>Secret requests</li>
+            <li>Restricted recipients</li>
             <li>Read receipts</li>
             <li>Webhooks</li>
             <li>Audit logging</li>
@@ -548,9 +638,9 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Can the Yopass server read a secret?</h3><p>No. The browser encrypts it first. The server stores ciphertext and never receives the key.</p></div>
           <div class="faq__item"><h3>What happens after a secret is opened?</h3><p>A one-time secret is deleted on first read. Every other secret is deleted when its lifetime ends.</p></div>
-          <div class="faq__item"><h3>Does the recipient need a Yopass account?</h3><p>No. They open the link in a browser.</p></div>
+          <div class="faq__item"><h3>Does the recipient need a Yopass account?</h3><p>No. They open the link in a browser. With a license and OpenID Connect you can restrict a secret to one named recipient, who signs in or enters a code sent by email.</p></div>
           <div class="faq__item"><h3>Is there a hosted Yopass?</h3><p>No. You run it on your own servers. The public demo is for trying it.</p></div>
-          <div class="faq__item only-wide"><h3>What does a license add to Yopass?</h3><p>Secret requests, read receipts, webhooks, audit logging, OpenID Connect sign-in, theming and larger uploads.</p></div>
+          <div class="faq__item only-wide"><h3>What does a license add to Yopass?</h3><p>Secret requests, restricted recipients, read receipts, webhooks, audit logging, OpenID Connect sign-in, theming and larger uploads.</p></div>
           <div class="faq__item"><h3>Is there a limit to how many users in my organization can use Yopass?</h3><p>No. There is no user limit.</p></div>
         </div>
       </div>
@@ -574,7 +664,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
           <p class="footer__lede">Encrypted secret sharing you host yourself.</p>
         </div>
         <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#product">One-time links</a></li><li><a href="#encryption">Encryption</a></li><li><a href="#hosting">Self-hosting</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>License</h3><ul><li><a href="#requests">Secret requests</a></li><li><a href="#license">Audit</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#questions">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>License</h3><ul><li><a href="#requests">Secret requests</a></li><li><a href="#recipients">Restricted recipients</a></li><li><a href="#license">Audit</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#questions">Questions</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Docs</h3><ul><li><a href="/docs/quickstart">Quick start</a></li><li><a href="/docs/server-options">Server options</a></li><li><a href="/docs/cli">Command line</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/jhaals/yopass">GitHub</a></li><li><a href="https://share.yopass.se">Demo</a></li><li><a href="mailto:johan@yopass.se">Contact</a></li></ul></div>
       </div>
