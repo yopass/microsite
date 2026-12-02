@@ -88,9 +88,7 @@ export default function CheckoutSuccess(): React.ReactElement {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
-                  href="https://github.com/jhaals/yopass#installation"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/docs/quickstart"
                   className="gradient-brand text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-brand-blue/20"
                 >
                   View Documentation

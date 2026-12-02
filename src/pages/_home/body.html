@@ -112,38 +112,39 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .app > .app__pane > .yp { height: 100%; display: flex; flex-direction: column; }
 .app .yo { flex: 1; }
 .app .yp__bar { flex: none; }
-.yo { --yo-g: #66cc8a; --yo-gi: #223d30; --yo-b2: #e8e8e8; --yo-b3: #d1d1d1; --yo-ink: #333c4d; --yo-mut: #5f6573;
-  background: radial-gradient(rgb(51 60 77 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(102 204 138 / .26), transparent 85%), var(--yo-b2); padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
+/* the app's default light theme: DaisyUI light with the brand green as primary */
+.yo { --yo-g: #15cb7e; --yo-gi: #04261a; --yo-gd: #0b7a4b; --yo-b2: #f8f8f8; --yo-b3: #eeeeee; --yo-in: rgb(24 24 27 / .2); --yo-ink: #18181b; --yo-mut: #62626a;
+  background: radial-gradient(rgb(24 24 27 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(21 203 126 / .26), transparent 85%), var(--yo-b2); padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
 .yo--bare { background: none; padding: 0; }
-.yo__card { background: #fff; border: 1px solid var(--yo-b3); border-radius: 16px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.yo__card { background: #fff; border: 1px solid var(--yo-b3); border-radius: 8px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .yo__h { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
-.yo__h svg { width: 26px; height: 26px; flex: none; fill: none; stroke: #2fa063; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.yo__h svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--yo-g); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .yo__h--sm { font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: 0; }
 .yo__lab { font-size: 13px; color: var(--yo-mut); margin-bottom: -8px; }
-.yo__in { border: 1px solid var(--yo-b3); border-radius: 8px; padding: 10px 14px; overflow-wrap: anywhere; background: #fff; }
+.yo__in { border: 1px solid var(--yo-in); border-radius: 4px; padding: 10px 14px; overflow-wrap: anywhere; background: #fff; }
 .yo__in--ta { min-height: 92px; font: 400 13px/1.6 var(--font-mono); }
 .app .yo__card { box-shadow: 0 25px 50px -12px rgb(0 0 0 / .25); }
 .app > .app__pane--list .yo { zoom: .85; }   /* the sender's form is the taller page: scaled so its options clear the fade */
 .app__pane--list .yo__in--ta { min-height: 0; }
 .yo__leg { font-weight: 600; font-size: 15px; margin-top: 4px; }
 .yo__seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -6px; }
-.yo__seg span { min-height: 40px; display: grid; place-items: center; border-radius: 8px; background: var(--yo-b2); font-weight: 600; font-size: 13px; text-align: center; }
-.yo__seg .on { background: var(--yo-g); color: var(--yo-gi); }
+.yo__seg span { min-height: 40px; display: grid; place-items: center; border: 1px solid var(--yo-b3); border-radius: 4px; background: var(--yo-b2); font-weight: 600; font-size: 13px; text-align: center; }
+.yo__seg .on { background: var(--yo-g); border-color: var(--yo-g); color: var(--yo-gi); }
 .yo__tiles { display: grid; gap: 8px; }
-.yo__tile { position: relative; display: flex; align-items: center; gap: 12px; border: 1px solid var(--yo-g); border-radius: 16px; padding: 12px 44px 12px 12px; background: rgb(102 204 138 / .05); }
-.yo__tile > svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 8px; background: var(--yo-b2); fill: none; stroke: #23784a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.yo__tile { position: relative; display: flex; align-items: center; gap: 12px; border: 1px solid var(--yo-g); border-radius: 8px; padding: 12px 44px 12px 12px; background: rgb(21 203 126 / .05); }
+.yo__tile > svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 4px; background: var(--yo-b2); fill: none; stroke: var(--yo-g); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .yo__tile b { display: block; font-weight: 500; }
 .yo__tile small { display: block; font-size: 12px; color: var(--yo-mut); }
-.yo__tile::after { content: ""; position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--yo-g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23223d30' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.4 2.6 2.6L12 5.6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.yo__tile::after { content: ""; position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 4px; background: var(--yo-g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2304261a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 8.4 2.6 2.6L12 5.6'/%3E%3C/svg%3E") center / 14px no-repeat; }
 .yo svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .yo__note { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; }
 .yo__panel .yo__lab { margin: 6px 0 0; }
 .yo__in--leg { margin-top: -6px; }   /* under a .yo__leg, as .yo__seg sits */
 .yo__hint { font-size: 12px; color: var(--yo-mut); margin-top: -8px; }
-.yo__link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; background: #f4f4f4; border: 1px solid var(--yo-b3); border-radius: 8px; }
+.yo__link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; background: var(--yo-b2); border: 1px solid var(--yo-b3); border-radius: 8px; }
 .yo__link code { flex: 1 0 100%; min-width: 0; padding: 0 4px; font: 400 12px/1.5 var(--font-mono); overflow-wrap: anywhere; }
 .yo__link .yo__btn { min-height: 40px; flex: 1; font-size: 13px; }
-.yo__sq { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--yo-b3); border-radius: 8px; background: #fff; }
+.yo__sq { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--yo-in); border-radius: 4px; background: #fff; }
 .yo__steps { display: grid; gap: 6px; margin-top: -6px; font-weight: 600; font-size: 13px; }
 .yo__steps span { display: flex; align-items: center; gap: 8px; }
 .yo__steps i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--yo-b3); font-style: normal; font-weight: 700; font-size: 11px; }
@@ -152,29 +153,29 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .yo__gate { justify-items: center; text-align: center; }
 .yo__gate > * { width: min(100%, 384px); }
 #recipients .app__pane--open .yo, #requests .mo-pc__step:first-child .mo-pc__visual .yo, #requests .mo-pc__visuals > :first-child .yo { zoom: .85; }   /* both pages whole above the fade on a laptop screen */
-.yo__gate > svg { width: 40px; height: 40px; fill: none; stroke: #2fa063; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.yo__gate > svg { width: 40px; height: 40px; fill: none; stroke: var(--yo-g); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .yo__gate .yo__h { justify-content: center; }
 .yo__gate .yo__lab, .yo__gate .yo__in { text-align: start; }
 .yo__gate > .yo__btn--in { width: auto; padding: 0 40px; }
 .yo__or { display: flex; align-items: center; gap: 12px; color: var(--yo-mut); font-size: 13px; }
 .yo__or::before, .yo__or::after { content: ""; flex: 1; height: 1px; background: var(--yo-b3); }
-.yo__btn { min-height: 44px; border-radius: 8px; background: var(--yo-g); color: var(--yo-gi); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; }
+.yo__btn { min-height: 44px; border-radius: 4px; background: var(--yo-g); color: var(--yo-gi); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; }
 .yo__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .yo__btn--sm { min-height: 32px; font-size: 13px; flex: none; }
-.yo__btn--out { background: none; border: 1px solid var(--yo-g); color: #23784a; }
+.yo__btn--out { background: none; border: 1px solid var(--yo-g); color: var(--yo-gd); }
 .yo__btn--ghost { background: none; }
 .yo__box { background: var(--yo-b2); border: 1px solid var(--yo-b3); border-radius: 8px; padding: 16px 20px; min-height: 84px; font: 400 13px/1.6 var(--font-mono); overflow-wrap: anywhere; }
 .yo__box--sans { font: inherit; min-height: 0; }
 .yo__sub { font-size: 13px; }
 .yo__row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .yo__row--end { justify-content: flex-end; }
-.yo__panel { background: #f4f4f4; border: 1px solid var(--yo-b3); border-radius: 8px; padding: 16px; display: grid; gap: 4px; }
+.yo__panel { background: var(--yo-b2); border: 1px solid var(--yo-b3); border-radius: 8px; padding: 16px; display: grid; gap: 4px; }
 .yo__panel b { font-weight: 600; font-size: 15px; }
 .yo__panel small { font-size: 12px; color: var(--yo-mut); }
 .yo__panel .yo__mono { font: 400 12px/1.5 var(--font-mono); color: var(--yo-mut); overflow-wrap: anywhere; }
-.yo__badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; margin-left: 8px; vertical-align: 2px; }
-.yo__badge--ok { background: var(--yo-g); color: var(--yo-gi); }
-.yo__badge--info { background: #b9e6fb; color: #0b3b52; }
+.yo__badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 500; margin-left: 8px; vertical-align: 2px; }
+.yo__badge--ok { background: #00d390; color: #004c39; }
+.yo__badge--info { background: #00bafe; color: #042e49; }
 .yo--list { display: grid; gap: 12px; width: 380px; }
 .yo--list .yo__panel > span:first-child { white-space: nowrap; }
 @media (max-width: 639px) { .yo { padding: 16px; } .yo__card { padding: 20px; } .yo__more { display: none; } .yo--list .yo__panel + .yo__panel { display: none; } .app > .app__pane--open::after { display: none; } }
