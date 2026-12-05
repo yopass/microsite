@@ -11,7 +11,8 @@ const DESCRIPTION = 'Share passwords, API keys and files through one-time links 
 // Docusaurus re-renders the page on every location change, a #pricing click included, and React then
 // writes the HTML in again: the kit's scripts stay bound to the old nodes and the sections go blank.
 // Memoized with no props, the body renders once and later re-renders of Home never reach it.
-const BODY = { __html: body };
+// the copyright year follows the build, as the docs footer's does
+const BODY = { __html: body.replace('&copy; 2026', `&copy; ${new Date().getFullYear()}`) };
 const Body = React.memo(React.forwardRef<HTMLDivElement>(function Body(_, ref) {
   return <div id="home" ref={ref} dangerouslySetInnerHTML={BODY} />;
 }));

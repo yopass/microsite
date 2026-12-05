@@ -60,16 +60,19 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 @media (max-width: 639px) { .nav__logo img { height: 22px; } }
 .card > h3 > a { display: inline-block; padding-block: 11px; margin-block: -11px; }   /* a 44px tap target */
 .tools { display: flex; gap: var(--s-4); }
+.ui-code__tab { white-space: nowrap; }
 .menu-card .panel { --p-h: 160px; }
 .menu-card { align-self: start; }   /* the link column beside it is the taller one */
 
 /* the hero's diagram of a Yopass link: the secret, what the server keeps, the link and its two parts */
 .lk { margin: 0; align-self: start; background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-3, 8px); padding: clamp(20px, 3vw, 36px); display: grid; gap: 0; }
-.lk__part { position: relative; display: grid; gap: 10px; padding: 0 0 26px 40px; }
+.lk { counter-reset: lk; }
+.lk__part { counter-increment: lk; position: relative; display: grid; gap: 10px; padding: 0 0 26px 40px; }
 .lk__part:last-child { padding-bottom: 0; }
 .lk__part::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; width: 1px; background: rgb(255 255 255 / .18); }
 .lk__part:last-child::before { display: none; }
 .lk__k { display: block; font: 500 14px/28px var(--font-text); color: var(--p-inv-muted); }
+.lk__k i::before { content: counter(lk); }   /* counted, so the step a phone hides leaves no gap */
 .lk__k i { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .3); display: grid; place-items: center; font: 500 13px/1 var(--font-mono); color: var(--p-inv-ink); font-style: normal; }
 .lk__v { display: block; font: 400 14px/1.6 var(--font-mono); overflow-wrap: anywhere; color: var(--p-inv-ink); }
 .lk__cipher { color: var(--p-inv-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -177,7 +180,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .yo__badge--ok { background: #00d390; color: #004c39; }
 .yo__badge--info { background: #00bafe; color: #042e49; }
 .yo--list { display: grid; gap: 12px; width: 380px; }
-.yo--list .yo__panel > span:first-child { white-space: nowrap; }
+@media (min-width: 1024px) { .yo--list .yo__panel > span:first-child { white-space: nowrap; } }   /* below that the panel is narrower than the line */
 @media (max-width: 639px) { .yo { padding: 16px; } .yo__card { padding: 20px; } .yo__more { display: none; } .yo--list .yo__panel + .yo__panel { display: none; } .app > .app__pane--open::after { display: none; } }
 
 /* #license: one panel height for the card group; the audit log's lines */
@@ -198,6 +201,8 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 @media (min-width: 1280px) { #questions { height: auto; min-height: 100svh; } }
 /* a phone: each section lands on whole screens (layout-v4.md): the steps take two, and three blocks drop a line */
 @media (max-width: 639px) { #requests { min-height: 200lvh; } .only-wide { display: none; } }
+/* a step's page taller than its frame (phones, tablets, small laptops) shows from the top, not its middle */
+#requests .mo-pc__visual--lit { align-items: safe center; }
 </style>
 
 <header class="nav">
@@ -262,15 +267,15 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
       </div>
       <figure class="lk span-6 start-7" role="img" aria-label="How a Yopass link works: the secret is encrypted in your browser, the server keeps only the ciphertext, and the link carries the record ID and, after the #, the decryption key">
         <div class="lk__part">
-          <span class="lk__k"><i>1</i>Your secret, in your browser</span>
+          <span class="lk__k"><i></i>Your secret, in your browser</span>
           <code class="lk__v">DATABASE_URL=postgres://app:9fK2xQ7v@db.internal:5432/prod</code>
         </div>
         <div class="lk__part lk__part--wide">
-          <span class="lk__k"><i>2</i>What the server keeps</span>
+          <span class="lk__k"><i></i>What the server keeps</span>
           <code class="lk__v lk__cipher">-----BEGIN PGP MESSAGE----- wy4ECQMIq0vN2c8Jd7Xg5uRkT1pZ8aQeYb3s0sABAdZ3fLmYw9eHhK2oVbC4nQx7TtGm1rUuE6yWcD0iPj5NhQ2mZ7cLxV0aRk8sEwBt3gYd</code>
         </div>
         <div class="lk__part">
-          <span class="lk__k"><i>3</i>The link you send</span>
+          <span class="lk__k"><i></i>The link you send</span>
           <code class="lk__v lk__url">https://share.yopass.se/#/s/<span class="lk__id">8GjMyrJDkLwmnvKg9N1bzS</span>/<span class="lk__key">kR7wPz3LmQx9Tb2VnH4sYd</span></code>
           <ul class="lk__legend">
             <li><span class="lk__sw lk__sw--id"></span>The record ID, fetched once and then deleted</li>
@@ -545,7 +550,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
           <p class="t-lead">Yopass is one small server, written in Rust, with Valkey, Redis or Memcached behind it. Docker Compose starts both in under five minutes, and Kubernetes works as well. Secrets stay on infrastructure you control.</p>
           <ul class="stack-2 only-wide">
             <li>Apache-2.0 license</li>
-            <li>3,259 stars on GitHub</li>
+            <li>3,000+ stars on GitHub</li>
             <li>Public since January 2014</li>
           </ul>
           <a class="link" href="/docs/quickstart">Read the quick start</a>

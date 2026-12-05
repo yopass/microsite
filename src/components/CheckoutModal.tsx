@@ -1,4 +1,4 @@
-import React, { useState, useEffect, type FormEvent } from 'react';
+import React, { useState, useEffect, useRef, type FormEvent } from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 interface Props {
@@ -69,13 +69,11 @@ export default function CheckoutModal({ isOpen, onClose }: Props): React.ReactEl
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
+  // a native modal dialog: the browser traps focus, makes the page behind inert and closes on Escape
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) onClose();
-    };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  }, [isOpen, onClose]);
+    if (isOpen) dialog.current?.showModal();
+  }, [isOpen]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -101,7 +99,7 @@ export default function CheckoutModal({ isOpen, onClose }: Props): React.ReactEl
 
       const data = await resp.json();
 
-      if (!resp.ok || data.error) {
+      if (!resp.ok || data.error || !data.url) {
         setError(data.error ?? 'Something went wrong. Please try again.');
         setSubmitting(false);
         setSubmitLabel('Continue to Payment →');
@@ -125,14 +123,18 @@ export default function CheckoutModal({ isOpen, onClose }: Props): React.ReactEl
   const labelClass = 'block text-sm font-medium text-[#111] mb-1.5';
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialog}
+      className="m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-md border-0 bg-white p-0 text-[#111] shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-[2px]"
       aria-labelledby="checkout-title"
+      onClose={onClose}
+      // the backdrop belongs to the dialog, so a press outside its box is on the backdrop; a press, not a
+      // click, and by position, so a text selection dragged out of a field or a scrollbar click does not close it
+      onMouseDown={e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose();
+      }}
     >
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-md bg-white text-[#111] shadow-2xl">
         <button
           type="button"
           className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-[#6b6b6b] transition-colors hover:bg-black/5 hover:text-[#111]"
@@ -245,7 +247,6 @@ export default function CheckoutModal({ isOpen, onClose }: Props): React.ReactEl
           <a href="mailto:johan@yopass.se" className="text-[#111] underline underline-offset-2">johan@yopass.se</a>{' '}
           and we'll sort it out.
         </p>
-      </div>
-    </div>
+    </dialog>
   );
 }

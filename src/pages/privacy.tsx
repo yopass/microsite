@@ -5,13 +5,13 @@ export default function Privacy(): React.ReactElement {
   return (
     <Layout title="Privacy Policy" description="How Yopass AB handles personal data for business license purchases, billing, and support. Learn about data use, retention, cookies, and your rights." noFooter>
 
-      <div className="mesh-bg min-h-screen bg-[#fafbfc]">
+      <div className="min-h-screen">
         <main className="px-6 py-10 pb-24">
           <div className="max-w-2xl mx-auto">
-            <div className="glass-card rounded-2xl p-8 md:p-12">
+            <div className="rounded-lg border border-black/10 bg-white p-8 md:p-12">
 
-              <h1 className="text-3xl font-bold mb-1">
-                <span className="gradient-text">Privacy Policy</span>
+              <h1 className="text-3xl font-medium mb-1">
+                Privacy Policy
               </h1>
               <p className="text-sm text-gray-500 mb-10">Effective date: October 7, 2026</p>
 
@@ -19,7 +19,7 @@ export default function Privacy(): React.ReactElement {
 
                 <section>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">1. Who we are and scope</h2>
-                  <p>Yopass AB, Norrhällby Haga 39, 754 73 Uppsala, Sweden, company registration number 559603-4727 and VAT registration number SE559603472701, is the controller of personal data used to operate yopass.se, administer Business Licenses, handle billing, and provide support. Contact <a href="mailto:johan@yopass.se" className="text-brand-teal hover:underline">johan@yopass.se</a> with privacy questions or requests.</p><p className="mt-3">This policy does not cover personal data processed by customers in their self-hosted deployments. Each customer is responsible for that processing and its own privacy information. The public demo at share.yopass.se is a separate service; consult its privacy notice before using it.</p>
+                  <p>Yopass AB, Norrhällby Haga 39, 754 73 Uppsala, Sweden, company registration number 559603-4727 and VAT registration number SE559603472701, is the controller of personal data used to operate yopass.se, administer Business Licenses, handle billing, and provide support. Contact <a href="mailto:johan@yopass.se" className="text-brand-blue hover:underline">johan@yopass.se</a> with privacy questions or requests.</p><p className="mt-3">This policy does not cover personal data processed by customers in their self-hosted deployments. Each customer is responsible for that processing and its own privacy information. The public demo at share.yopass.se is a separate service; consult its privacy notice before using it.</p>
                 </section>
 
                 <section>
@@ -34,7 +34,7 @@ export default function Privacy(): React.ReactElement {
 
                 <section>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">4. Recipients and international transfers</h2>
-                  <p>Customer and subscription records are held in Stripe, with the records needed for accounting also kept in our bookkeeping records. Authorized people administering Yopass AB may access those records to manage licenses, billing, and support. Our licensing service receives the information submitted through the purchase form. Cloudflare hosts this website and processes technical request information to deliver and secure it. Support correspondence is processed when you contact us. Data may also be disclosed to accounting service providers, professional advisers, or authorities where needed for bookkeeping, legal obligations, or legal claims.</p><p className="mt-3">Stripe acts as our processor for some activities and as an independent controller for others, including its own fraud prevention and legal compliance. See <a href="https://stripe.com/privacy" className="text-brand-teal hover:underline" target="_blank" rel="noopener noreferrer">Stripe's Privacy Policy</a> and <a href="https://www.cloudflare.com/privacypolicy/" className="text-brand-teal hover:underline" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> for their processing.</p><p className="mt-3">Providers may process personal data outside the European Economic Area. Such transfers require an applicable safeguard, such as an adequacy decision or the European Commission's standard contractual clauses and any necessary supplementary measures. Contact us for information about the safeguards applicable to your data or a copy of them.</p>
+                  <p>Customer and subscription records are held in Stripe, with the records needed for accounting also kept in our bookkeeping records. Authorized people administering Yopass AB may access those records to manage licenses, billing, and support. Our licensing service receives the information submitted through the purchase form. Cloudflare hosts this website and processes technical request information to deliver and secure it. Support correspondence is processed when you contact us. Data may also be disclosed to accounting service providers, professional advisers, or authorities where needed for bookkeeping, legal obligations, or legal claims.</p><p className="mt-3">Stripe acts as our processor for some activities and as an independent controller for others, including its own fraud prevention and legal compliance. See <a href="https://stripe.com/privacy" className="text-brand-blue hover:underline" target="_blank" rel="noopener noreferrer">Stripe's Privacy Policy</a> and <a href="https://www.cloudflare.com/privacypolicy/" className="text-brand-blue hover:underline" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> for their processing.</p><p className="mt-3">Providers may process personal data outside the European Economic Area. Such transfers require an applicable safeguard, such as an adequacy decision or the European Commission's standard contractual clauses and any necessary supplementary measures. Contact us for information about the safeguards applicable to your data or a copy of them.</p>
                 </section>
 
                 <section>
@@ -49,7 +49,7 @@ export default function Privacy(): React.ReactElement {
 
                 <section>
                   <h2 className="text-lg font-semibold text-gray-900 mb-2">7. Your rights</h2>
-                  <p>Under applicable data protection law, you may request access, correction, erasure, restriction, and, where applicable, portability of your personal data. You may object to processing based on legitimate interests. These rights are subject to legal conditions; for example, accounting obligations may prevent immediate deletion of invoice records. If processing is based on consent, you may withdraw it at any time without affecting earlier lawful processing.</p><p className="mt-3">Contact <a href="mailto:johan@yopass.se" className="text-brand-teal hover:underline">johan@yopass.se</a> to exercise your rights. You may complain to <a href="https://www.imy.se/" className="text-brand-teal hover:underline" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>, Sweden's supervisory authority, or another competent supervisory authority.</p>
+                  <p>Under applicable data protection law, you may request access, correction, erasure, restriction, and, where applicable, portability of your personal data. You may object to processing based on legitimate interests. These rights are subject to legal conditions; for example, accounting obligations may prevent immediate deletion of invoice records. If processing is based on consent, you may withdraw it at any time without affecting earlier lawful processing.</p><p className="mt-3">Contact <a href="mailto:johan@yopass.se" className="text-brand-blue hover:underline">johan@yopass.se</a> to exercise your rights. You may complain to <a href="https://www.imy.se/" className="text-brand-blue hover:underline" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>, Sweden's supervisory authority, or another competent supervisory authority.</p>
                 </section>
 
                 <section>
