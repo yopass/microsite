@@ -117,7 +117,8 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 .app .yp__bar { flex: none; }
 /* the app's default light theme: DaisyUI light with the brand green as primary */
 .yo { --yo-g: #15cb7e; --yo-gi: #04261a; --yo-gd: #0b7a4b; --yo-b2: #f8f8f8; --yo-b3: #eeeeee; --yo-in: rgb(24 24 27 / .2); --yo-ink: #18181b; --yo-mut: #62626a;
-  background: radial-gradient(rgb(24 24 27 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(21 203 126 / .26), transparent 85%), var(--yo-b2); padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
+  padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
+.yo, #requests .mo-pc__visual--lit { background: radial-gradient(rgb(24 24 27 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(21 203 126 / .26), transparent 85%), #f8f8f8; }   /* the steps' frame is the app's ground too, not the kit's */
 .yo--bare { background: none; padding: 0; }
 .yo__card { background: #fff; border: 1px solid var(--yo-b3); border-radius: 8px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .yo__h { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
@@ -203,6 +204,8 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 @media (max-width: 639px) { #requests { min-height: 200lvh; } .only-wide { display: none; } }
 /* a step's page taller than its frame (phones, tablets, small laptops) shows from the top, not its middle */
 #requests .mo-pc__visual--lit { align-items: safe center; }
+/* at rest (phones, tablets) the frame grows to hold the whole page */
+#requests:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; }
 </style>
 
 <header class="nav">
