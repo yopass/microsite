@@ -120,6 +120,9 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
   padding: 24px; color: var(--yo-ink); font: 400 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: start; }
 .yo, #requests .mo-pc__visual--lit { background: radial-gradient(rgb(24 24 27 / .07) 1.5px, transparent 1.5px) 0 0 / 22px 22px, linear-gradient(rgb(21 203 126 / .26), transparent 85%), #f8f8f8; }   /* the steps' frame is the app's ground too, not the kit's */
 .yo--bare { background: none; padding: 0; }
+.yo__card > * { min-width: 0; }   /* Safari sizes a grid track to a long unbroken string, overflow-wrap or not */
+/* the kit's lit ground (frames, panels, the closing band and footer) in Yopass' green, not its default sand */
+html[data-ground] { --ground-bg: #cfeadd; --ground-surface: #e3f3eb; --ground-ink: #18181b; --ground-muted: #4b5650; --ground-accent: #0b7a4b; }
 .yo__card { background: #fff; border: 1px solid var(--yo-b3); border-radius: 8px; padding: 28px; display: grid; gap: 14px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .yo__h { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
 .yo__h svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--yo-g); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
