@@ -99,6 +99,7 @@ code, pre { background: none; border: 0; border-radius: 0; padding: 0; margin: 0
 @media (max-width: 1023px) {
   .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .app > .app__pane--list { max-height: 252px; }
+  .section > .wrap > .app.fill { flex: none; }   /* the recipient's page whole, not cut to what the screen leaves */
   .app > .app__pane--list::after { display: none; }
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
 }
