@@ -118,7 +118,7 @@ export default function TermsOfService(): React.ReactElement {
 
             <section>
               <h2 className="text-xl font-medium mb-3">16. Customer Recognition</h2>
-              <p className="text-gray-600 leading-relaxed">We may use your company name or logo as a customer reference only with your prior permission. You may withdraw that permission by emailing <a href="mailto:johan@yopass.se" className="underline hover:text-gray-900 transition-colors">johan@yopass.se</a>; we will then remove the reference from materials under our control within a reasonable time.</p>
+              <p className="text-gray-600 leading-relaxed">By purchasing a Business License, you agree that Yopass may reference your company name or logo on our website and in marketing materials as a customer. If you prefer not to be listed, please contact <a href="mailto:johan@yopass.se" className="underline hover:text-gray-900 transition-colors">johan@yopass.se</a> at any time.</p>
             </section>
 
             <section>
