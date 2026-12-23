@@ -6,7 +6,19 @@ updates:
     interval: daily
     time: "04:00"
   open-pull-requests-limit: 10
+  cooldown:
+    default-days: 7
   groups:
     docusaurus:
       patterns:
       - "@docusaurus/*"
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+  cooldown:
+    default-days: 7
+  groups:
+    actions:
+      patterns:
+      - "*"
